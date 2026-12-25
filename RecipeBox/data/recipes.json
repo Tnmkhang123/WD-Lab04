@@ -1,0 +1,233 @@
+[
+  {
+    "id": 1,
+    "name": "Phở bò tái chín",
+    "category": "Món chính",
+    "cuisine": "Việt Nam",
+    "time": 90,
+    "difficulty": "Khó",
+    "servings": 4,
+    "favorite": true,
+    "ingredients": [
+      "Bánh phở tươi",
+      "Thịt bò thăn",
+      "Xương ống bò",
+      "Gừng nướng",
+      "Hành tây nướng",
+      "Hoa hồi và quế thanh",
+      "Hành lá, ngò gai"
+    ],
+    "notes": "Ninh xương ống lửa nhỏ cùng gừng, hành nướng và thảo mộc để nước dùng trong, ngọt thanh tự nhiên."
+  },
+  {
+    "id": 2,
+    "name": "Cơm chiên dương châu",
+    "category": "Món chính",
+    "cuisine": "Châu Á",
+    "time": 20,
+    "difficulty": "Dễ",
+    "servings": 2,
+    "favorite": false,
+    "ingredients": [
+      "Cơm nguội để ráo",
+      "Trứng gà",
+      "Lạp xưởng",
+      "Tôm tươi bóc vỏ",
+      "Đậu Hà Lan",
+      "Cà rốt hạt lựu",
+      "Hành lá và nước tương"
+    ],
+    "notes": "Đảo cơm nguội cùng lòng đỏ trứng trước khi chiên giúp hạt cơm tơi, vàng đều mà không bị khô."
+  },
+  {
+    "id": 3,
+    "name": "Canh chua cá lóc",
+    "category": "Món chính",
+    "cuisine": "Việt Nam",
+    "time": 35,
+    "difficulty": "Vừa",
+    "servings": 4,
+    "favorite": true,
+    "ingredients": [
+      "Cá lóc cắt khúc",
+      "Me chua",
+      "Cà chua",
+      "Thơm (dứa)",
+      "Đậu bắp",
+      "Bạc hà (dọc mùng)",
+      "Giá đỗ và rau ngổ"
+    ],
+    "notes": "Phi thơm tỏi trước khi nấu nước me, cho đậu bắp và giá đỗ vào sau cùng để giữ độ giòn."
+  },
+  {
+    "id": 4,
+    "name": "Spaghetti sốt cà chua thịt bằm",
+    "category": "Món chính",
+    "cuisine": "Châu Âu",
+    "time": 30,
+    "difficulty": "Dễ",
+    "servings": 2,
+    "favorite": false,
+    "ingredients": [
+      "Mì Ý Spaghetti",
+      "Thịt bò bằm",
+      "Cà chua chín",
+      "Hành tây",
+      "Tỏi băm",
+      "Dầu ô liu",
+      "Lá oregano khô"
+    ],
+    "notes": "Luộc mì al dente trong nước có muối, giữ lại một ít nước luộc mì để sốt bám mượt hơn."
+  },
+  {
+    "id": 5,
+    "name": "Gỏi cuốn tôm thịt",
+    "category": "Món phụ",
+    "cuisine": "Việt Nam",
+    "time": 25,
+    "difficulty": "Dễ",
+    "servings": 3,
+    "favorite": true,
+    "ingredients": [
+      "Bánh tráng mỏng",
+      "Tôm sú luộc",
+      "Thịt ba chỉ luộc",
+      "Bún tươi",
+      "Xà lách và rau thơm",
+      "Hẹ lá",
+      "Tương đen và đậu phộng rang"
+    ],
+    "notes": "Xếp tôm mặt đỏ hướng ra ngoài trước khi gập mép để cuốn chắc tay và đẹp mắt."
+  },
+  {
+    "id": 6,
+    "name": "Salad Caesar gà nướng",
+    "category": "Món phụ",
+    "cuisine": "Châu Âu",
+    "time": 20,
+    "difficulty": "Dễ",
+    "servings": 2,
+    "favorite": false,
+    "ingredients": [
+      "Xà lách Romaine",
+      "Ức gà áp chảo",
+      "Bánh mì nướng giòn",
+      "Phô mai Parmesan",
+      "Sốt Caesar",
+      "Tiêu đen xay"
+    ],
+    "notes": "Trộn sốt ngay trước khi dọn để rau xà lách và bánh mì croutons giữ được độ giòn tươi."
+  },
+  {
+    "id": 7,
+    "name": "Sushi cuộn cá hồi bơ",
+    "category": "Món phụ",
+    "cuisine": "Châu Á",
+    "time": 50,
+    "difficulty": "Khó",
+    "servings": 3,
+    "favorite": false,
+    "ingredients": [
+      "Gạo Nhật dẻo",
+      "Giấm trộn sushi",
+      "Rong biển khô Nori",
+      "Cá hồi tươi",
+      "Bơ chín",
+      "Dưa leo bỏ ruột",
+      "Nước tương và wasabi"
+    ],
+    "notes": "Quạt cơm nguội bớt trước khi trộn giấm, làm ẩm tay nhẹ để trải cơm đều không bị dính."
+  },
+  {
+    "id": 8,
+    "name": "Bánh flan caramel",
+    "category": "Tráng miệng",
+    "cuisine": "Châu Âu",
+    "time": 60,
+    "difficulty": "Vừa",
+    "servings": 6,
+    "favorite": true,
+    "ingredients": [
+      "Trứng gà tươi",
+      "Sữa tươi không đường",
+      "Sữa đặc có đường",
+      "Đường trắng làm caramel",
+      "Tinh chất vani"
+    ],
+    "notes": "Lọc hỗn hợp trứng sữa qua rây mịn hai lần và hấp lửa thật nhỏ để bánh không bị rỗ mặt."
+  },
+  {
+    "id": 9,
+    "name": "Chè đậu xanh nha đam",
+    "category": "Tráng miệng",
+    "cuisine": "Việt Nam",
+    "time": 45,
+    "difficulty": "Dễ",
+    "servings": 5,
+    "favorite": false,
+    "ingredients": [
+      "Đậu xanh cà vỏ",
+      "Nha đam cắt hạt lựu",
+      "Đường phèn",
+      "Lá dứa tươi",
+      "Muối hạt"
+    ],
+    "notes": "Ngâm đậu xanh 2 giờ trước khi nấu để đậu nở mềm nhanh; chần nhanh nha đam giúp giòn và hết nhớt."
+  },
+  {
+    "id": 10,
+    "name": "Trà đào cam sả",
+    "category": "Đồ uống",
+    "cuisine": "Việt Nam",
+    "time": 15,
+    "difficulty": "Dễ",
+    "servings": 2,
+    "favorite": true,
+    "ingredients": [
+      "Trà đen túi lọc",
+      "Đào ngâm cắt múi",
+      "Cam vàng tươi",
+      "Sả cây đập dập",
+      "Siro đào",
+      "Đá viên"
+    ],
+    "notes": "Đun nhẹ sả đập dập trước khi ủ trà để dậy mùi thơm thanh mát mà không bị chát."
+  },
+  {
+    "id": 11,
+    "name": "Sinh tố bơ sữa dừa",
+    "category": "Đồ uống",
+    "cuisine": "Việt Nam",
+    "time": 10,
+    "difficulty": "Dễ",
+    "servings": 2,
+    "favorite": false,
+    "ingredients": [
+      "Bơ sáp chín",
+      "Sữa đặc",
+      "Sữa tươi không đường",
+      "Nước cốt dừa",
+      "Đá bào"
+    ],
+    "notes": "Gọt sát phần thịt bơ xanh đậm không dính vỏ lụa để sinh tố béo mịn và không bị đắng."
+  },
+  {
+    "id": 12,
+    "name": "Tacos gà nướng sốt bơ chanh",
+    "category": "Món chính",
+    "cuisine": "Khác",
+    "time": 25,
+    "difficulty": "Vừa",
+    "servings": 3,
+    "favorite": false,
+    "ingredients": [
+      "Vỏ bánh tortilla",
+      "Ức gà ướp paprika",
+      "Quả bơ chín",
+      "Cà chua bi",
+      "Hành tím",
+      "Nước cốt chanh và ngò rí"
+    ],
+    "notes": "Áp chảo nhanh vỏ tortilla cho hơi xém cạnh trước khi xếp gà nướng và sốt bơ chanh lên trên."
+  }
+]
