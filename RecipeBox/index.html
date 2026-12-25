@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="RecipeBox — Ứng dụng quản lý công thức nấu ăn cá nhân bằng HTML, CSS và JavaScript thuần">
+  <title>RecipeBox | Sổ công thức nấu ăn</title>
+  <link rel="stylesheet" href="styles.css">
+  <!-- Nạp script bằng defer để chạy sau khi DOM dựng xong -->
+  <script src="js/app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Chuyển tới nội dung chính</a>
+  <div class="app-shell">
+    <!-- THANH ĐIỀU HƯỚNG BÊN TRÁI -->
+    <aside class="sidebar">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M6 10h12v7a4 4 0 0 1-4 4h-4a4 4 0 0 1-4-4v-7z"/>
+            <path d="M4 10h16"/>
+            <path d="M9 6.5c0-1.1.9-2 2-2h2a2 2 0 0 1 2 2V10H9V6.5z"/>
+            <path d="M18 12h2a1.5 1.5 0 0 1 0 3h-2"/>
+          </svg>
+        </span>
+        <div>
+          <strong class="brand-name">RecipeBox</strong>
+          <span class="brand-tag">Sổ bếp cá nhân</span>
+        </div>
+      </div>
+
+      <nav class="nav" aria-label="Điều hướng chính">
+        <a href="#overview" class="nav-link active">
+          <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="3" width="7" height="7" rx="1.5"/>
+            <rect x="14" y="3" width="7" height="7" rx="1.5"/>
+            <rect x="3" y="14" width="7" height="7" rx="1.5"/>
+            <rect x="14" y="14" width="7" height="7" rx="1.5"/>
+          </svg>
+          <span>Tổng quan</span>
+        </a>
+        <a href="#recipes" class="nav-link">
+          <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
+            <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
+          </svg>
+          <span>Công thức</span>
+        </a>
+        <a href="#recipe-form-section" class="nav-link">
+          <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 5v14"/>
+            <path d="M5 12h14"/>
+          </svg>
+          <span>Thêm món</span>
+        </a>
+        <a href="#explore-section" class="nav-link">
+          <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="7"/>
+            <path d="m20 20-3.5-3.5"/>
+          </svg>
+          <span>TheMealDB API</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <p class="sidebar-note">
+          Tải dữ liệu ban đầu từ <code>data/recipes.json</code> và tự động lưu mọi thay đổi vào <code>localStorage</code>.
+        </p>
+        <button class="btn-rail" id="reset-data-btn" type="button">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M3 12a9 9 0 1 0 3-6.7L3 8"/>
+            <path d="M3 3v5h5"/>
+          </svg>
+          <span>Khôi phục dữ liệu gốc</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- KHU VỰC LÀM VIỆC CHÍNH -->
+    <main class="main" id="main-content" tabindex="-1">
+      <!-- ĐẦU TRANG + TÌM KIẾM TÊN MÓN HOẶC NGUYÊN LIỆU (FR04) -->
+      <header class="topbar">
+        <div class="topbar-title">
+          <h1>Hôm nay nấu gì?</h1>
+          <p class="topbar-sub">Tìm theo tên món hoặc nguyên liệu đang có trong bếp.</p>
+        </div>
+
+        <div class="search-wrap">
+          <svg class="search-icon" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="7"/>
+            <path d="m20 20-3.5-3.5"/>
+          </svg>
+          <input
+            id="search-input"
+            type="search"
+            placeholder="Tìm tên món hoặc nguyên liệu (VD: thịt bò, cà chua)..."
+            aria-label="Tìm theo tên món hoặc nguyên liệu"
+            autocomplete="off"
+          >
+          <kbd class="kbd-hint" title="Nhấn / để tìm nhanh, Esc để xóa">/</kbd>
+        </div>
+      </header>
+
+      <!-- FR03 · KHỐI THỐNG KÊ -->
+      <section class="stats" id="overview" aria-label="Thống kê công thức">
+        <div class="stat">
+          <span class="stat-icon s-total" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
+              <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
+            </svg>
+          </span>
+          <div>
+            <strong id="stat-total">0</strong>
+            <p>Tổng công thức</p>
+          </div>
+        </div>
+
+        <div class="stat">
+          <span class="stat-icon s-fav" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/>
+            </svg>
+          </span>
+          <div>
+            <strong id="stat-favorite">0</strong>
+            <p>Món yêu thích</p>
+          </div>
+        </div>
+
+        <div class="stat">
+          <span class="stat-icon s-quick" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="9"/>
+              <path d="M12 7v5l3 2"/>
+            </svg>
+          </span>
+          <div>
+            <strong id="stat-quick">0</strong>
+            <p>Nấu nhanh ≤ 30 phút</p>
+          </div>
+        </div>
+
+        <div class="stat">
+          <span class="stat-icon s-avg" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 20V10"/>
+              <path d="M18 20V4"/>
+              <path d="M6 20v-4"/>
+            </svg>
+          </span>
+          <div>
+            <strong id="stat-avg-time">0 phút</strong>
+            <p>Thời gian trung bình</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- FR02, FR05, FR06, FR07 · DANH SÁCH CÔNG THỨC -->
+      <section class="section" id="recipes" aria-label="Danh sách công thức">
+        <div class="section-head">
+          <div class="heading-inline">
+            <h2>Công thức của tôi</h2>
+            <span class="count-pill" id="result-count" role="status" aria-atomic="true">0 món</span>
+          </div>
+          <a class="btn btn-primary" href="#recipe-form-section">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 5v14"/>
+              <path d="M5 12h14"/>
+            </svg>
+            <span>Thêm món</span>
+          </a>
+        </div>
+
+        <!-- THANH LỌC & SẮP XẾP KẾT HỢP -->
+        <div class="toolbar">
+          <div class="chips" id="category-filter" role="group" aria-label="Lọc theo loại món">
+            <button class="chip active" type="button" data-category="all">Tất cả</button>
+            <button class="chip" type="button" data-category="Món chính">Món chính</button>
+            <button class="chip" type="button" data-category="Món phụ">Món phụ</button>
+            <button class="chip" type="button" data-category="Tráng miệng">Tráng miệng</button>
+            <button class="chip" type="button" data-category="Đồ uống">Đồ uống</button>
+          </div>
+
+          <div class="controls-right">
+            <label class="fav-toggle" for="favorite-only">
+              <input id="favorite-only" type="checkbox">
+              <span>Chỉ món yêu thích</span>
+            </label>
+
+            <select id="difficulty-filter" aria-label="Lọc theo độ khó">
+              <option value="all">Mọi độ khó</option>
+              <option value="Dễ">Dễ</option>
+              <option value="Vừa">Vừa</option>
+              <option value="Khó">Khó</option>
+            </select>
+
+            <select id="sort-select" aria-label="Sắp xếp công thức">
+              <option value="newest">Mới thêm gần đây</option>
+              <option value="name">Tên món A → Z</option>
+              <option value="time">Nấu nhanh nhất</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Vùng trạng thái: skeleton đang tải / lỗi + Thử lại / rỗng -->
+        <div class="state" id="state-box" hidden></div>
+
+        <!-- Khung rỗng: toàn bộ card công thức do JavaScript render -->
+        <div class="recipe-grid" id="recipe-grid"></div>
+      </section>
+
+      <!-- FR09, FR10, FR11 · FORM THÊM / SỬA CÔNG THỨC -->
+      <section class="section" id="recipe-form-section" aria-label="Thêm hoặc sửa công thức">
+        <div class="section-head compact">
+          <div>
+            <h2 id="form-title">Thêm công thức mới</h2>
+            <p class="section-sub">Nhập thông tin món ăn và danh sách nguyên liệu; dữ liệu được kiểm tra trước khi lưu.</p>
+          </div>
+        </div>
+
+        <form id="recipe-form" novalidate>
+          <!-- Bảng tóm tắt lỗi tập trung hỗ trợ bàn phím & trình đọc màn hình -->
+          <div class="error-summary" id="form-error-summary" role="alert" tabindex="-1" hidden></div>
+
+          <!-- Ô ẩn phân biệt chế độ thêm mới (rỗng) và sửa (có id) -->
+          <input type="hidden" name="id" id="recipe-id">
+
+          <div class="form-grid">
+            <div class="field">
+              <label for="name">Tên món ăn *</label>
+              <input id="name" name="name" type="text" placeholder="VD: Bún chả Hà Nội" aria-describedby="error-name">
+              <small class="error" id="error-name" data-error-for="name"></small>
+            </div>
+
+            <div class="field">
+              <label for="category">Loại món *</label>
+              <select id="category" name="category" aria-describedby="error-category">
+                <option value="">— Chọn loại món —</option>
+                <option value="Món chính">Món chính</option>
+                <option value="Món phụ">Món phụ</option>
+                <option value="Tráng miệng">Tráng miệng</option>
+                <option value="Đồ uống">Đồ uống</option>
+              </select>
+              <small class="error" id="error-category" data-error-for="category"></small>
+            </div>
+
+            <div class="field">
+              <label for="cuisine">Ẩm thực *</label>
+              <select id="cuisine" name="cuisine" aria-describedby="error-cuisine">
+                <option value="">— Chọn vùng ẩm thực —</option>
+                <option value="Việt Nam">Việt Nam</option>
+                <option value="Châu Á">Châu Á</option>
+                <option value="Châu Âu">Châu Âu</option>
+                <option value="Khác">Khác</option>
+              </select>
+              <small class="error" id="error-cuisine" data-error-for="cuisine"></small>
+            </div>
+
+            <div class="field">
+              <label for="time">Thời gian nấu (phút) *</label>
+              <input id="time" name="time" type="number" min="1" max="1440" placeholder="VD: 45" aria-describedby="error-time">
+              <small class="error" id="error-time" data-error-for="time"></small>
+            </div>
+
+            <div class="field">
+              <label for="difficulty">Độ khó *</label>
+              <select id="difficulty" name="difficulty" aria-describedby="error-difficulty">
+                <option value="">— Chọn độ khó —</option>
+                <option value="Dễ">Dễ</option>
+                <option value="Vừa">Vừa</option>
+                <option value="Khó">Khó</option>
+              </select>
+              <small class="error" id="error-difficulty" data-error-for="difficulty"></small>
+            </div>
+
+            <div class="field">
+              <label for="servings">
+                Khẩu phần: <output id="servings-output" for="servings">2</output> người
+              </label>
+              <input id="servings" name="servings" type="range" min="1" max="10" step="1" value="2">
+              <small class="field-hint">Kéo thanh trượt từ 1 đến 10 người</small>
+            </div>
+          </div>
+
+          <div class="form-split">
+            <div class="field">
+              <label for="ingredients">Nguyên liệu (mỗi dòng 1 nguyên liệu) *</label>
+              <textarea
+                id="ingredients"
+                name="ingredients"
+                rows="5"
+                placeholder="Bánh phở tươi&#10;Thịt bò thăn&#10;Hành lá, gừng nướng"
+                aria-describedby="error-ingredients"
+              ></textarea>
+              <div class="field-meta">
+                <small class="error" id="error-ingredients" data-error-for="ingredients"></small>
+                <small class="field-count" id="ingredients-count">0 nguyên liệu</small>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="notes">Ghi chú / Mẹo nấu</label>
+              <textarea
+                id="notes"
+                name="notes"
+                rows="5"
+                maxlength="240"
+                placeholder="Ghi ngắn bí quyết nêm nếm hoặc bước quan trọng..."
+              ></textarea>
+              <div class="field-meta">
+                <small class="field-hint">Tùy chọn, hiển thị trong hộp thoại chi tiết</small>
+                <small class="field-count"><span id="notes-count">0</span>/240 ký tự</small>
+              </div>
+            </div>
+          </div>
+
+          <label class="fav-checkbox-row" for="favorite">
+            <input id="favorite" name="favorite" type="checkbox">
+            <span>Đánh dấu vào danh sách món yêu thích</span>
+          </label>
+
+          <div class="form-actions">
+            <button class="btn btn-primary" id="submit-btn" type="submit">Thêm công thức</button>
+            <button class="btn btn-ghost" type="reset">Làm mới form</button>
+          </div>
+        </form>
+      </section>
+
+      <!-- FR12 · PUBLIC API: THEMEALDB -->
+      <section class="section" id="explore-section" aria-label="Tìm món trên TheMealDB">
+        <div class="section-head compact">
+          <div>
+            <h2>Tìm món trên TheMealDB</h2>
+            <p class="section-sub">
+              Gọi Public API miễn phí (<code>themealdb.com/api/json/v1/1/search.php?s=...</code>), xem tối đa 8 món và thêm ngay vào sổ bếp.
+            </p>
+          </div>
+        </div>
+
+        <form class="explore-form" id="explore-form">
+          <input
+            id="explore-input"
+            type="search"
+            placeholder="Nhập tên món tiếng Anh (VD: chicken, pasta, curry, salmon)..."
+            aria-label="Tìm món trên TheMealDB"
+          >
+          <button class="btn btn-primary" id="explore-submit-btn" type="submit">Tìm món</button>
+        </form>
+
+        <div class="state" id="explore-state" hidden></div>
+        <ul class="explore-list" id="explore-list"></ul>
+      </section>
+    </main>
+  </div>
+
+  <!-- FR08 · HỘP THOẠI CHI TIẾT CÔNG THỨC -->
+  <dialog class="modal" id="recipe-dialog" aria-labelledby="dialog-title">
+    <div id="dialog-body"></div>
+    <form method="dialog" class="modal-footer">
+      <button class="btn btn-ghost" type="submit">Đóng</button>
+    </form>
+  </dialog>
+
+  <!-- THÔNG BÁO TOAST -->
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+</body>
+</html>

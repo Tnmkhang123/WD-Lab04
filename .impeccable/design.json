@@ -1,0 +1,20 @@
+{
+  "name": "RecipeBox",
+  "surface": "RecipeBox/",
+  "mode": "operate",
+  "extensions": {
+    "motion": {
+      "easing": "cubic-bezier(0.16, 1, 0.3, 1)",
+      "durationFast": "150ms",
+      "durationBase": "180ms"
+    },
+    "shadows": {
+      "sm": "0 2px 8px rgba(24, 54, 41, 0.05)",
+      "md": "0 10px 26px rgba(24, 54, 41, 0.1)"
+    },
+    "breakpoints": {
+      "tablet": "960px",
+      "mobile": "600px"
+    }
+  }
+}
